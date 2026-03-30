@@ -6,7 +6,9 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Missing token or method" });
   }
 
-  const telegramUrl = `https://api.telegram.org/bot${token}/${method}`;
+  // Build URL with offset/timeout params for getUpdates
+  const queryString = new URLSearchParams(params).toString();
+  const telegramUrl = `https://api.telegram.org/bot${token}/${method}${queryString ? '?' + queryString : ''}`;
 
   try {
     const options = {
